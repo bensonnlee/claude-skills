@@ -33,6 +33,7 @@ State resolved scope in one line (e.g., "Scope: uncommitted changes, 14 files").
 - OpenAPI/GraphQL specs, `.proto` comments
 - `.env.example`, sample configs, `examples/`
 - `CLAUDE.md`, `AGENTS.md`, `.cursorrules`
+- `.claude/rules/*.md` — path-scoped rules; update the file whose `paths:` match the changed code
 - Docstrings only for public APIs changed in the diff
 
 ## 3. Map changes to docs
