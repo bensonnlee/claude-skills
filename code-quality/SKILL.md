@@ -40,15 +40,17 @@ Read the task and trace the code it touches first. Then stop at the first rung t
 ## Done when
 
 1. Tests, lint, typecheck, and build ran. Report each command and its result line. No new warnings.
-2. Pre-existing failures reported separately.
-3. What was **not** tested is stated.
-4. Unverified = unfinished. Say so.
-5. New deps, config surface, and behavior changes listed.
+2. Evidence matches the claim: bug fixed → repro fails before, passes after, same surface; UI works → real user path driven, end state checked; subagent done → diff inspected, not its report. "It compiles" or "inconclusive" is a fail.
+3. Pre-existing failures reported separately.
+4. What was **not** tested is stated.
+5. Unverified = unfinished. Say so.
+6. New deps, config surface, and behavior changes listed.
 
 ## Load when relevant
 
 | Task touches… | Read |
 |---|---|
+| Bug report, failing check, regression | `references/bug-fix.md` |
 | Module/API/abstraction design, refactoring | `references/design.md` |
 | Error handling, input parsing, validation | `references/errors.md` |
 | Writing or changing tests | `references/testing.md` |

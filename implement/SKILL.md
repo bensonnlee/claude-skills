@@ -31,7 +31,8 @@ Spawn one implementation subagent (or multiple if you find it appropriate). Prom
 - Load and follow the `code-quality` skill
 - Drift protocol: if the approach won't work or a new file/behavior is needed, stop and report back — no improvising. Small mechanical deviations (a helper, a consistency rename) are fine; note them.
 - Verification duties: run existing tests touching changed code, add tests if scope implies testable behavior, run linters/typecheckers, fix what broke
-- The report format below
+- Attempt cap: if a check still fails after 3 fix attempts, stop and report `BLOCKED` with what was tried
+- The report format below, opening with a status line: `DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT`
 
 ## 4. Review
 
@@ -43,7 +44,7 @@ Verify, don't trust:
 - **Claims** — re-run reported tests/checks, or spot-check the cheapest
 - **Drift** — surface to the user; never approve plan changes on their behalf
 
-On failure: send back with itemized corrections. Max 2 rework rounds; after that, fix trivial issues directly (note it) or report the impasse. Direct fixes stay small — never a rewrite.
+On failure: send back with itemized corrections. If a subagent was interrupted, don't resume it — dispatch a fresh one with the brief plus corrections. Max 2 rework rounds; after that, fix trivial issues directly (note it) or report the impasse. Direct fixes stay small — never a rewrite.
 
 ## 5. Report
 
