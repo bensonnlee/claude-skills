@@ -23,7 +23,7 @@ Turn a finished piece of work into a short plain-English note for the people who
 
 ## Formatting: keep it human
 
-Run the result through the humanize skill if available. Its rules apply here at minimum:
+Run the result through the `dumbify` skill. These rules also apply:
 
 - No em or en dashes anywhere. Use a period, comma, or colon instead.
 - No bolded-label bullet lists ("**Speed:** ..."), no emojis, no title-case headings.

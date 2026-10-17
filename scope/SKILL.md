@@ -1,6 +1,7 @@
 ---
 name: scope
 description: Scope a new feature or substantive code change before implementing. Use when the user describes something they want to build (not a one-line fix), asks for a plan, or when the request is large or vague enough that ambiguity is likely. Iteratively resolves ambiguities with the user, then produces a final scope report — ending with a plain-language summary — with no open questions. NEVER writes code; the approved scope is handed off to the implement skill.
+disable-model-invocation: true
 ---
 
 # Scope

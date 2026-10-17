@@ -1,6 +1,7 @@
 ---
 name: clarify
 description: Turn an under-specified, non-technical ticket into a zero-ambiguity spec by reading the ticket, investigating the codebase, and producing one complete batch of plain-language clarifying questions for the ticket author. Use this whenever the user shares a ticket, task, feature request, or bug report that is vague, incomplete, or written by a non-technical person, or says things like "clarify this ticket", "what questions should I ask", "de-risk this ticket", or "make sure I can build this without stopping to ask questions". Also use it before scoping or implementing any ticket whose requirements leave room for interpretation.
+disable-model-invocation: true
 ---
 
 # Clarify
