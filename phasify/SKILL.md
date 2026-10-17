@@ -1,6 +1,7 @@
 ---
 name: phasify
 description: Turn everything the user has told you in this session about a feature into a plain-English plan folder — a README with a table of contents, one atomic phase file per step (00-, 01-, …), and a terse CONTEXT.md for what the code and phase files don't already say. Use whenever the user runs /phasify, asks to "write this up", "document the plan", "break this into phases", "save the context", "make a plan folder", or when a big feature has been discussed and nothing durable has been written down yet. Also use when decisions change mid-build and the user says "update the plan", "note that", or "log this decision" — then update CONTEXT.md and the affected phase files instead of starting over.
+disable-model-invocation: true
 ---
 
 # /phasify

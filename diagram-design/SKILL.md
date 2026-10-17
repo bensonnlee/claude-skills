@@ -1,6 +1,7 @@
 ---
 name: diagram-design
 description: Draw a clean, unbranded software-engineering diagram (architecture, sequence, flowchart, state machine, ER/schema, class, deployment, dependency, swimlane, layers) as a single self-contained HTML+SVG file.
+disable-model-invocation: true
 ---
 
 # SWE Diagram
