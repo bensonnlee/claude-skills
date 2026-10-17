@@ -1,12 +1,35 @@
 ---
 name: diagram-design
-description: Draw a clean, unbranded software-engineering diagram (architecture, sequence, flowchart, state machine, ER/schema, class, deployment, dependency, swimlane, layers) as a single self-contained HTML+SVG file.
+description: Draw a clean, unbranded software-engineering diagram (architecture, sequence, flowchart, state machine, ER/schema, class, deployment, dependency, swimlane, layers) as a single self-contained HTML+SVG file, or render it to PNG. Takes an optional output format first — `/diagram-design png <what>`, `html` (default), `both`.
 disable-model-invocation: true
 ---
 
 # SWE Diagram
 
 Output one self-contained `.html` file with inline SVG. No external fonts, images, scripts, or CSS. Fixed neutral style — never ask about branding, colors, or themes.
+
+## 0. Output format
+
+First word of the arguments, if it is one of these; otherwise `html`:
+
+| Arg | Deliver |
+|---|---|
+| `html` | the `.html` file |
+| `png` | a `.png`; the `.html` is written to the scratchpad and not delivered |
+| `both` | both, same basename, side by side |
+
+The caller names the destination path; otherwise the current directory, basename = diagram slug.
+
+### Rendering a PNG
+
+Headless Chrome, 2x, window sized to the SVG viewBox plus the page padding (`viewBox` width + 64, height + 120 for the h1 and 2rem padding):
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars \
+  --force-device-scale-factor=2 --window-size=W,H --screenshot=<out>.png <file>.html
+```
+
+Ignore `task_policy_set` lines on stderr. No Chrome → `rsvg-convert -z 2 <svg> -o <out>.png` on the SVG element saved alone (fonts fall back; acceptable). Open the PNG and check nothing is clipped before delivering.
 
 ## 1. Decide if a diagram is warranted
 
