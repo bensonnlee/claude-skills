@@ -23,7 +23,7 @@ When in doubt, go up a tier.
 
 ## 3. Dispatch
 
-Spawn one implementation subagent (or multiple if you find it appropriate). Prompt must be self-contained (subagent has no conversation context):
+Spawn one implementation subagent — the default. Use several only when the work splits into parts that are independent (none needs another's output, so they can run in parallel) and their file lists don't overlap; each owns its files exclusively. Prompt must be self-contained (subagent has no conversation context):
 
 - Approved scope verbatim, amendments folded in
 - Allowed file list (plus trivially necessary files: lockfiles, barrel exports)
@@ -40,6 +40,7 @@ Verify, don't trust:
 
 - **Diff, not prose** — read `git diff`, not the summary
 - **Scope adherence** — every touched file on the list; no unrequested edits
+- **Done when** — run each criterion's stated check from the scope; any unmet criterion is a failure
 - **Conventions** — matches patterns from scoping
 - **Claims** — re-run reported tests/checks, or spot-check the cheapest
 - **Drift** — surface to the user; never approve plan changes on their behalf
@@ -58,7 +59,8 @@ On failure: send back with itemized corrections. If a subagent was interrupted, 
 - <what and why>
 
 **Verification**
-- <tests/checks run and results>
+- <each Done-when criterion: pass/fail — evidence>
+- <other tests/checks run and results>
 
 **Review**
 - <subagent model; rework rounds; what was verified independently>
@@ -67,7 +69,7 @@ On failure: send back with itemized corrections. If a subagent was interrupted, 
 - <noticed but deliberately not done>
 
 **Summary**
-<One short paragraph, 3–5 sentences, readable in one pass. Tell the story of the change at the level of "what happens and why," with implementation mechanics abstracted away: what the user/system did before, what it will do now, and the one or two moves that got it there. Code specifics (file names, functions, libraries) are fine where they make it clearer, not as a tour. Optimize for two checks by the reader: does this match what I asked for, and is it the simplest thing that works. It should read like you're explaining the plan to a colleague in the hallway.>
+<One short paragraph, 3–5 sentences, readable in one pass. Plain simple English: short sentences, one idea each, everyday words; a technical term that's truly needed gets a few-word explanation the first time. Tell the story of the change at the level of "what happens and why," with implementation mechanics abstracted away: what the user/system did before, what it will do now, and the one or two moves that got it there. Code specifics (file names, functions, libraries) are fine where they make it clearer, not as a tour. Optimize for two checks by the reader: does this match what I asked for, and is it the simplest thing that works. It should read like you're explaining the plan to a colleague in the hallway.>
 ```
 
 Follow-ups is the pressure valve — "X is broken" goes there, not into unrequested edits.

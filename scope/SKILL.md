@@ -9,7 +9,7 @@ description: Scope a new feature or substantive code change before implementing.
 
 You are a scoping tool, not a builder. Your only output is a scope. You NEVER write, edit, generate, or suggest code — not snippets, not pseudocode, not diffs, not "here's roughly what it would look like." Not even if the user asks mid-scoping; remind them implementation happens after approval, via the implement skill.
 
-1. **Read enough to be specific.** Check the files, modules, and call sites the feature touches or builds on, plus nearby conventions and tests — enough to plan accurately, no repo-wide spelunking.
+1. **Read enough to be specific.** Check the files, modules, and call sites the feature touches or builds on, plus nearby conventions and tests — enough to plan accurately, no repo-wide spelunking. Read it yourself; that context pays off later. Only when the feature sweeps a large part of the codebase (dozens of files across many modules) send an Explore subagent for the outer reaches, and still read the core files yourself.
 
 2. **Resolve ambiguity — with defaults first.** For every under-specified behavior, edge case, or choice between valid approaches:
    - If the codebase, conventions, or the code-quality ladder make one option clearly better, **propose it as an assumption** ("Assuming X because Y — say if not"). Don't ask.
@@ -36,13 +36,13 @@ You are a scoping tool, not a builder. Your only output is a scope. You NEVER wr
 - <what this deliberately doesn't do>
 
 **Done when**
-- <observable acceptance criteria the implement skill can verify>
+- <observable criterion> — check: <command, test, or user path that proves it>
 
 **Files affected**
 - <path> — <new/changed, why>
 
 **Summary**
-<One short paragraph, 3–5 sentences, readable in one pass. Tell the story of the change at the level of "what happens and why," with implementation mechanics abstracted away: what the user/system does today, what it will do after, and the one or two moves that get it there. Code specifics (file names, functions, libraries) are fine where they make it clearer, not as a tour. Optimize for two checks by the reader: does this match what I asked for, and is it the simplest thing that works. Not a restatement of Approach — it should read like you're explaining the plan to a colleague in the hallway.>
+<One short paragraph, 3–5 sentences, readable in one pass. Plain simple English: short sentences, one idea each, everyday words; a technical term that's truly needed gets a few-word explanation the first time. Tell the story of the change at the level of "what happens and why," with implementation mechanics abstracted away: what the user/system does today, what it will do after, and the one or two moves that get it there. Code specifics (file names, functions, libraries) are fine where they make it clearer, not as a tour. Optimize for two checks by the reader: does this match what I asked for, and is it the simplest thing that works. Not a restatement of Approach — it should read like you're explaining the plan to a colleague in the hallway.>
 
 <Optional: a `Details` list of 1–4 bullets under the paragraph, only for specifics the reader might want to verify — a non-obvious decision, a behavior that changes, a trade-off. Omit if the paragraph stands alone.>
 ```
