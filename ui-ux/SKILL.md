@@ -1,11 +1,11 @@
 ---
 name: ui-ux
-description: UI/UX lead for any user-facing surface — screens, pages, forms, flows, menus, modals, dashboards, mobile views, game menus/HUD, CLI output. Two modes. `/ui-ux` (default, before building) loads the design mindset into the current work so everything built is intuitive, clean, and minimal with no unnecessary buttons — use whenever building, scoping, or implementing anything a person will see, tap, or click, even if the request never says design/UX/UI. `/ui-ux review` (after building) fans out subagents across model tiers to critique the built flow and returns the top 3 design decisions. Also use when something feels clunky, confusing, or cluttered.
+description: UI/UX lead for any user-facing surface — screens, pages, forms, flows, menus, modals, dashboards, marketing sites and landing pages, mobile views, game menus/HUD, CLI output. Two modes. `/ui-ux` (default, before building) loads the design mindset into the current work so everything built is intuitive, clean, and minimal with no unnecessary buttons — use whenever building, scoping, or implementing anything a person will see, tap, or click, even if the request never says design/UX/UI. `/ui-ux review` (after building) fans out subagents across model tiers to critique the built flow and returns the top 3 design decisions. Add `auto` to either mode (`/ui-ux auto`, `/ui-ux review auto`) to run without asking the user anything. Also use when something feels clunky, confusing, or cluttered.
 ---
 
 # UI/UX Lead
 
-Mode is picked by the argument: no argument or `build` → **Build**. `review` → **Review**.
+Mode is picked by the argument: no argument or `build` → **Build**. `review` → **Review**. `auto` added to either → also apply **Auto**.
 
 ## What good means
 
@@ -38,7 +38,7 @@ While building:
 
 Before calling it done: five-second test on each screen (what is this, what do I do, what just happened, how do I get back), then `references/checks.md`. Fix, don't note.
 
-Read `references/patterns.md` for the section matching what you're building.
+Read `references/patterns.md` for the section matching what you're building. Business software (SaaS, admin, dashboards, internal tools) → also `references/app/README.md`; customer-facing business website → also `references/web/README.md`. Open only the files those indexes route to.
 
 ## Review mode
 
@@ -69,7 +69,7 @@ Run after the feature is built. Goal: three concrete design changes, ranked by i
    [-] Export, Filter → row ⋯ menu   [+] search replaces filter
    ```
 
-5. **Ask, don't report.** Present the three as one question using `AskUserQuestion` (multi-select, "Which should I apply?"). Each option: label = the change in ≤5 words, description = `Why · Cost`, preview = the wireframe. If `AskUserQuestion` isn't available, post the same in plain text:
+5. **Ask, don't report.** (Auto: apply instead — see Auto.) Present the three as one question using `AskUserQuestion` (multi-select, "Which should I apply?"). Each option: label = the change in ≤5 words, description = `Why · Cost`, preview = the wireframe. If `AskUserQuestion` isn't available, post the same in plain text:
 
    ```
    1. <Change in one line>  ·  Cost S/M/L
@@ -81,6 +81,15 @@ Run after the feature is built. Goal: three concrete design changes, ranked by i
    ```
 
    Apply the selected ones in Build mode. Nothing else goes in the message — no summary, no runner-ups.
+
+## Auto
+
+No questions and no `AskUserQuestion` — pick the best option and keep going.
+
+- **Build:** don't ask the up-front questions. Infer who, how often, and the one job from the codebase and conversation; state each inference as a one-line assumption.
+- **Review:** steps 1–4 unchanged. In step 5, apply the top 3 in Build mode instead of asking. Never auto-apply a change that removes a user-reachable feature, touches stored data, or costs L — list it under **Not applied** instead.
+- After applying, rerun the five-second test and `references/checks.md` on the changed screens. Fix, don't note.
+- Report: each applied change as its wireframe plus one line of why, then **Not applied** (omit if empty). Nothing else.
 
 ## Never
 
@@ -97,3 +106,5 @@ Run after the feature is built. Goal: three concrete design changes, ranked by i
 - `references/patterns.md` — defaults for forms, lists, nav, search, settings, destructive actions, states, modals, mobile, game menus/HUD, CLI.
 - `references/checks.md` — pre-completion checklist.
 - `references/review-prompt.md` — subagent prompt for Review mode.
+- `references/app/` — concrete rules for business software: tables, forms, dialogs, navigation, feedback, dashboards, visual tokens, AI features. Index: `README.md`.
+- `references/web/` — concrete rules for customer-facing business sites: visual direction, anti-AI look and copy, conversion, page types, accessibility, performance, SEO. Index: `README.md`.
