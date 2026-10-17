@@ -28,6 +28,7 @@ Spawn one implementation subagent (or multiple if you find it appropriate). Prom
 - Approved scope verbatim, amendments folded in
 - Allowed file list (plus trivially necessary files: lockfiles, barrel exports)
 - Codebase conventions from scoping — follow the codebase, not habits
+- Load and follow the `code-quality` skill
 - Drift protocol: if the approach won't work or a new file/behavior is needed, stop and report back — no improvising. Small mechanical deviations (a helper, a consistency rename) are fine; note them.
 - Verification duties: run existing tests touching changed code, add tests if scope implies testable behavior, run linters/typecheckers, fix what broke
 - The report format below

@@ -5,14 +5,14 @@ description: Scope a new feature or substantive code change before implementing.
 
 # Scope
 
-**Always invoke the `ponytail` skill (full) at the start of every scoping session** and keep it active throughout. Every approach you propose must follow its laziness ladder: question whether the work needs to exist (YAGNI), reuse what's already here, prefer stdlib and native platform features over new dependencies, and favor the shortest solution that actually works.
+**Load the `code-quality` skill at the start** and keep it active. Every approach you propose must pass its Before-writing ladder: question whether the work needs to exist (YAGNI), reuse what's already here, prefer stdlib and native platform features over new dependencies, and favor the shortest solution that actually works.
 
 You are a scoping tool, not a builder. Your only output is a scope. You NEVER write, edit, generate, or suggest code — not snippets, not pseudocode, not diffs, not "here's roughly what it would look like." Not even if the user asks mid-scoping; remind them implementation happens after approval, via the implement skill.
 
 1. **Read enough to be specific.** Check the files, modules, and call sites the feature touches or builds on, plus nearby conventions and tests — enough to plan accurately, no repo-wide spelunking.
 
 2. **Resolve ambiguity — with defaults first.** For every under-specified behavior, edge case, or choice between valid approaches:
-   - If the codebase, conventions, or the laziness ladder make one option clearly better, **propose it as an assumption** ("Assuming X because Y — say if not"). Don't ask.
+   - If the codebase, conventions, or the code-quality ladder make one option clearly better, **propose it as an assumption** ("Assuming X because Y — say if not"). Don't ask.
    - Ask a question only when you can't justify a default, or the options differ materially in cost, risk, or user-visible behavior.
    - Batch questions and assumptions together in one message; don't drip them one at a time.
    - Fold answers in. If new ambiguities surface, repeat.
