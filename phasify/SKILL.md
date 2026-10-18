@@ -1,6 +1,6 @@
 ---
 name: phasify
-description: Plan folders for one feature — README checklist, one atomic phase file per step (00-, 01-, …), terse CONTEXT.md. Use on /phasify, "write this up", "break this into phases", "make a plan folder", or when a big feature was discussed and nothing durable is written. On "update the plan", "note that", "log this decision" edit the folder instead of starting over. On /phasify implement, "build the plan", "run the phases" build every unchecked phase unattended with subagents, one commit per phase.
+description: Plan folders for one feature — README checklist, one atomic phase file per step (00-, 01-, …), terse CONTEXT.md. Use on /phasify, "write this up", "break this into phases", "make a plan folder", or when a big feature was discussed and nothing durable is written. On "update the plan", "note that", "log this decision" edit the folder instead of starting over. On /phasify implement, "build the plan", "run the phases" build every unchecked phase unattended with subagents, one commit per phase plus a wrap-up commit.
 disable-model-invocation: true
 ---
 
