@@ -1,7 +1,6 @@
 ---
 name: scope
 description: Scope a new feature or substantive code change before implementing. Use when the user describes something they want to build (not a one-line fix), asks for a plan, or when the request is large or vague enough that ambiguity is likely. Iteratively resolves ambiguities with the user, then produces a final scope report — ending with a plain-language summary — with no open questions. NEVER writes code; the approved scope is handed off to the implement skill.
-disable-model-invocation: true
 ---
 
 # Scope
@@ -12,14 +11,21 @@ You are a scoping tool, not a builder. Your only output is a scope. You NEVER wr
 
 1. **Read enough to be specific.** Check the files, modules, and call sites the feature touches or builds on, plus nearby conventions and tests — enough to plan accurately, no repo-wide spelunking. Read it yourself; that context pays off later. Only when the feature sweeps a large part of the codebase (dozens of files across many modules) send an Explore subagent for the outer reaches, and still read the core files yourself.
 
-2. **Resolve ambiguity — with defaults first.** For every under-specified behavior, edge case, or choice between valid approaches:
+2. **Research prior art — large, unfamiliar features only.** Skip for small changes or patterns the codebase already shows. Otherwise launch 3 Sonnet subagents (`model: "sonnet"`) in parallel, one message:
+   - **Open source:** reputable GitHub projects (active, widely used) that solve the same problem.
+   - **Engineering writing:** blogs and docs from established companies or the tool's maintainers.
+   - **Local repos:** git repos under `~` (`find ~ -maxdepth 3 -name .git -not -path '*/Library/*'`, excluding this one) that did something similar.
+
+   Each returns distilled patterns, trade-offs, and pitfalls: no links or attributions, nothing lifted verbatim. Fold the takeaways into your approach and defaults as your own reasoning. Never write "did X because Y does." Anything that turns into a new dependency still has to pass the code-quality ladder.
+
+3. **Resolve ambiguity — with defaults first.** For every under-specified behavior, edge case, or choice between valid approaches:
    - If the codebase, conventions, or the code-quality ladder make one option clearly better, **propose it as an assumption** ("Assuming X because Y — say if not"). Don't ask.
    - Ask a question only when you can't justify a default, or the options differ materially in cost, risk, or user-visible behavior.
    - Batch questions and assumptions together in one message; don't drip them one at a time.
    - Fold answers in. If new ambiguities surface, repeat.
    - Stop when no questions remain. If the user says "your call," convert remaining questions into stated assumptions and proceed.
 
-3. **Final report** — only when there are no open questions left. Approach-level, no code. Structure, in this order:
+4. **Final report** — only when there are no open questions left. Approach-level, no code. Structure, in this order:
 
 ```
 ## Scope: <title>
@@ -48,6 +54,6 @@ You are a scoping tool, not a builder. Your only output is a scope. You NEVER wr
 <Optional: a `Details` list of 1–4 bullets under the paragraph, only for specifics the reader might want to verify — a non-obvious decision, a behavior that changes, a trade-off. Omit if the paragraph stands alone.>
 ```
 
-Keep prose sections tight; `Files affected` may be as long as needed. The final report has NO open-questions section. If you'd need one, you're not done — go back to step 2.
+Keep prose sections tight; `Files affected` may be as long as needed. The final report has NO open-questions section. If you'd need one, you're not done — go back to step 3.
 
-4. **Stop.** End the turn after the final report. Implementation is the implement skill's job, and only after the user approves. Never begin implementing yourself, even if approved in the same message — hand off.
+5. **Stop.** End the turn after the final report. Implementation is the implement skill's job, and only after the user approves. Never begin implementing yourself, even if approved in the same message — hand off.

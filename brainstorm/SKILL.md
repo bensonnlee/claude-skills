@@ -109,7 +109,7 @@ Under ~25 lines. If it's longer, the feature grew — find what to cut.
 - No "Later, maybe".
 - Under ~40 lines.
 
-Then tell the user the next step: run `/scope` for a minimal definition, `/phasify` for a full feature. Both are manual-only, so you can't invoke them. No implementation steps here; that's the next skill's job.
+Then tell the user the next step: run `/scope` for a minimal definition, `/phasify` for a full feature. No implementation steps here; that's the next skill's job.
 
 ## What this skill is not
 

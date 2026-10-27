@@ -7,7 +7,6 @@ description: >-
   "wrap this up", "commit this feature", "commit what we changed", "ship it".
   Trigger even when they don't say the word "commit", as long as they clearly
   want completed changes saved to git.
-disable-model-invocation: true
 ---
 
 # Finalize a feature

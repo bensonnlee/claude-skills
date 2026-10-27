@@ -1,7 +1,6 @@
 ---
 name: diagram-design
 description: Draw a clean, unbranded software-engineering diagram (architecture, sequence, flowchart, state machine, ER/schema, class, deployment, dependency, swimlane, layers) as a single self-contained HTML+SVG file, or render it to PNG. Takes an optional output format first — `/diagram-design png <what>`, `html` (default), `both`.
-disable-model-invocation: true
 ---
 
 # SWE Diagram
