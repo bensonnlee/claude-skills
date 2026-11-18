@@ -1,7 +1,6 @@
 ---
 name: brainstorm
 description: Brainstorm a fuzzy feature idea into a clear, minimal definition of what to build. Use whenever the user describes something they want but it's vague — "I want some kind of X", "it'd be nice if the app could Y", "thinking about adding Z, not sure exactly how", or they ask to brainstorm, think through, figure out, or flesh out a feature or idea. Trigger even if they don't say "feature" or "brainstorm" — any half-formed want about the product counts. Reads the codebase first so ideas and questions are grounded in real code, offers a few concrete directions to react to, clarifies in plain language a few questions at a time, and guards against scope creep. If the user wants the entire feature, defines it in full as prep for /phasify instead of shrinking it. Points to /scope or /phasify once the idea is clear. Not for ideas that are already specced (use scope), and not for ticket clarification (use clarify).
-disable-model-invocation: true
 ---
 
 # Brainstorm
