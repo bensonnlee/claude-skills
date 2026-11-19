@@ -7,7 +7,7 @@ Read [format.md](format.md) first. Edit only the phases the decision affects.
 3. Delete CONTEXT.md lines the change makes untrue or redundant.
 4. Update the README checklist and `## Next up` if a phase was added, dropped or finished.
 5. Renumber only if a phase was inserted.
-6. If the change alters the end-to-end flow, redraw `how-it-works.png` with `diagram-design png`.
+6. If the change alters the end-to-end flow and the folder has `how-it-works.png`, redraw it with `diagram-design png`. No diagram yet → add one only if the flow now warrants it (create.md, Diagram); if it no longer does, delete the file and its README line.
 
 ## Output
 

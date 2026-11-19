@@ -32,7 +32,9 @@ Answers go into the phase files, not the chat. `Open questions` holds only what 
 
 ## Diagram
 
-After the files are written, run the `diagram-design` skill: `png`, one overview of how the finished feature works end to end (actors, systems, the main flow), from the plan, for a non-technical reader. Save it as `docs/plans/<slug>/how-it-works.png` and link it from the README as in format.md.
+Optional. Use your own judgement: draw one only if a picture would show a reader something the README's phase list doesn't, such as several actors or systems handing off to each other, or a flow with branches. A feature that lives in one place or reads fine as a list gets no diagram.
+
+If you draw one: after the files are written, run the `diagram-design` skill: `png`, one overview of how the finished feature works end to end (actors, systems, the main flow), from the plan, for a non-technical reader. Save it as `docs/plans/<slug>/how-it-works.png` and link it from the README as in format.md.
 
 ## Output
 

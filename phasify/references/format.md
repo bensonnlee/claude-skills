@@ -6,7 +6,7 @@
 
 ```
 README.md         feature + checklist + status
-how-it-works.png  one overview diagram of the finished feature
+how-it-works.png  optional: one overview diagram of the finished feature
 CONTEXT.md        only what several phases need and the code doesn't show
 NN-<phase>.md     one per phase
 ```
@@ -41,6 +41,7 @@ For a non-technical overview of the whole flow, see [how-it-works.png](how-it-wo
 - Checkbox list in build order. `[x]` = "Done when" passed. Dropped = struck through, pointer to CONTEXT.md, no summary.
 - Each phase gets one indented summary line: what the user ends up with, plain words, no jargon or file names.
 - `## Next up` = first unchecked phase. Update on every tick.
+- No diagram drawn → leave out the `how-it-works.png` line.
 
 ## CONTEXT.md
 
