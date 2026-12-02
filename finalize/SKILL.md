@@ -20,8 +20,9 @@ commit — not a snapshot of whatever happens to be dirty in the tree.
 1. Run `git status` and `git diff` to see exactly what changed. The working
    tree may hold unrelated edits (scratch files, debug logging, leftovers from
    another task) that shouldn't ride along in this commit.
-2. ALWAYS run the `sync-docs` skill (`/sync-docs`) before committing so the
-   documentation reflects the finished work. Fold any resulting doc updates into
+2. Run the `sync-docs` skill (`/sync-docs`) before committing so the
+   documentation reflects the finished work, unless the diff touches only plan
+   folders, agent memory or other docs. Fold any resulting doc updates into
    this commit before proceeding.
 3. Stage only the changes that are part of this feature. Prefer explicit paths
    (`git add path/to/file`) over `git add -A` so nothing unrelated slips in.
