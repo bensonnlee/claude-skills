@@ -8,7 +8,7 @@ The user hears from you twice: one question batch before the run, one report aft
 
 Keep your own context small. You hold the README, CONTEXT.md and short replies; subagents hold phase files, diffs and review output. You read `git diff --stat`, never the full diff. Every subagent reply is 10 lines at most unless a step says otherwise.
 
-Per phase: build, verify, commit. Simplify, most review, and docs run once at the end over the whole feature. Phases that later phases build on get reviewed right away, since a mistake there spreads.
+Per phase: build, verify, commit. Simplify, review, and docs run once at the end over the whole feature; a plan that wants them sooner writes a checkpoint phase.
 
 ## Preflight
 
@@ -27,10 +27,10 @@ Per phase: build, verify, commit. Simplify, most review, and docs run once at th
 
 Re-read the README; take the first unchecked phase (hand-ticked boxes skip; interrupted runs resume).
 
-1. **Build** — builder subagent, briefed per the `implement` skill's steps 2–3 (caliber, brief contents, drift protocol, status line). The phase file is the approved scope, CONTEXT.md the conventions: give both paths, the builder reads them; paste neither. No user questions; a non-mechanical plan change is `BLOCKED`. Reply replaces the `implement` skill's report: status line, files changed, checks run, deviations; anything longer goes in CONTEXT.md `## Notes`. Every file in `git diff --stat` belongs to the phase.
-2. **Verify** — fresh opus subagent, not the builder: per the `implement` skill's step 4, read the diff against the phase file, run every "Done when", re-run the builder's claimed checks. Reply `PASS` or itemized failures, nothing else, any length. Spot-check the cheapest "Done when" yourself, reading only that section of the phase file. Failure → fresh builder with the corrections, then verify again; max 2 rounds, still failing → stop.
-3. **Review** — only if a later phase lists this one under **Needs first**; otherwise it waits for the wrap-up. Subagent: load `code-review --fix` on the uncommitted diff: `low` if the build ran at haiku/sonnet caliber on ≤4 files, else `medium`. Reply: level, finding count, files touched. Note level and finding count. Re-run every "Done when"; failure → one repair round, fresh subagent, failing output pasted. Still failing → stop.
-4. **Record** — tick README, update `## Next up`. Follow-ups → CONTEXT.md `## Notes`, named to a phase. A deviation later phases must know → dated `## Decisions` line, affected phase files edited as if always planned. Then prune CONTEXT.md to format.md's limits: delete `## Decisions` and `## Notes` lines no unbuilt phase needs.
+1. **Build** — builder subagent, briefed per the `implement` skill's steps 2–3 (caliber, brief contents, drift protocol, status line). Caliber: sonnet unless the phase has 5+ non-trivial files or concurrency; `implement`'s "when in doubt, go up a tier" does not apply. The phase file is the approved scope, CONTEXT.md the conventions: give both paths, the builder reads them; paste neither. No user questions; a non-mechanical plan change is `BLOCKED`. Reply replaces the `implement` skill's report: status line, files changed, checks run, deviations; anything longer goes in CONTEXT.md `## Notes`. Every file in `git diff --stat` belongs to the phase.
+2. **Verify** — fresh opus subagent, not the builder: per the `implement` skill's step 4, read the diff against the phase file, run every "Done when", re-run the builder's claimed checks. Tests: the phase's "Done when" and those covering the files it touched; the full suite runs at preflight and wrap-up only. Reply `PASS` or itemized failures, nothing else, any length. Spot-check the cheapest "Done when" yourself, reading only that section of the phase file. Failure → fresh builder with the corrections, then verify again; max 2 rounds, still failing → stop.
+3. **Review** — only when the phase is a checkpoint that asks for one; otherwise it waits for the wrap-up. Subagent: load `code-review --fix` on the uncommitted diff: `low` if the build ran at haiku/sonnet caliber on ≤4 files, else `medium`. Reply: level, finding count, files touched. Note level and finding count. Re-run every "Done when"; failure → one repair round, fresh subagent, failing output pasted. Still failing → stop.
+4. **Record** — tick README, update `## Next up`. Follow-ups → CONTEXT.md `## Notes`, named to a phase. A deviation later phases must know → dated `## Decisions` line, affected phase files edited as if always planned. Then prune CONTEXT.md to format.md's limits: delete `## Decisions` and `## Notes` lines no unbuilt phase needs. Keep follow-ups that are not done: the report lists them.
 5. **Commit** — stage the phase's files and plan-folder edits by explicit path. One Conventional Commits message in `finalize`'s format, no trailer. No sync-docs here. Confirm `git log -1 --stat`.
 
 ## Wrap-up
@@ -58,15 +58,15 @@ Never approve a plan change for the user, revert or stash, or tick a box whose "
 ```
 ## Implemented: <feature> — <n> of <m> phases
 
+**Needs you**
+- <each back-loaded question, blocked phase, sync-docs choice, open ◆ in CONTEXT.md Assumptions>
+
 | Phase | Commit | Review | Notes |
 |---|---|---|---|
 | 00 — <name> | <hash> <subject> | low, 0 findings | — |
 | 01 — <name> | <hash> <subject> | wrap-up | renamed `x`→`y`, phase 03 updated |
 | 02 — <name> | skipped | — | needs: <question> |
 | Wrap-up | <hash> <subject> | medium, 2 fixed | simplify: <what changed> |
-
-**Needs you**
-- <each back-loaded question, blocked phase, sync-docs choice>
 
 **Follow-ups** (omit if none)
 - <in CONTEXT.md Notes, not done>
