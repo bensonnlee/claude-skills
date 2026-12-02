@@ -47,6 +47,12 @@ For a non-technical overview of the whole flow, see [how-it-works.png](how-it-wo
 
 Only what several phases need and neither code nor a phase file says. One phase's fact → that phase file. Code shows it → leave it out. No changelog, no "previously…" — git keeps history. A page, not a log. Drop lines once untrue or moved into code.
 
+Limits: one line per entry, 250 characters at most; the whole file under 8,000 characters. Over → cut before adding.
+
+- An entry states the rule and, if needed, why. How something was built is in the code; what stays true after the feature ships goes in the repo's docs.
+- `## Decisions` holds only what an unbuilt phase must know. Every phase that needs it is checked off → delete it.
+- `## Notes`: delete when fixed or when its phase is checked off.
+
 ```markdown
 # Context: <Feature name>
 
@@ -64,6 +70,9 @@ Only what the code and the phase files don't already say.
 
 ## Notes
 <Noticed outside the phase that noticed it. Name the phase to fold into; delete once fixed.>
+
+## Assumptions
+<Every ◆ choice made for the user: one line each, naming its phase. Remove once the user confirms or changes it. Leave the section out if there are none.>
 
 ## Open questions
 <Still unknown. Remove once answered; put the answer where it belongs.>

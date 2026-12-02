@@ -6,12 +6,15 @@ The folder is the contract. You dispatch subagents, run checks and keep the fold
 
 The user hears from you twice: one question batch before the run, one report after. Front-load every question you can see; back-load every one you can't.
 
+Keep your own context small. You hold the README, CONTEXT.md and short replies; subagents hold phase files, diffs and review output. You read `git diff --stat`, never the full diff. Every subagent reply is 10 lines at most unless a step says otherwise.
+
 Per phase: build, verify, commit. Simplify, most review, and docs run once at the end over the whole feature. Phases that later phases build on get reviewed right away, since a mistake there spreads.
 
 ## Preflight
 
-1. Read README.md, CONTEXT.md, every unchecked phase.
-2. Ground check: tree clean (`git status`) — dirty stops here, say what's in it; note the branch and start commit (`git rev-parse HEAD`); run the repo's tests once on the untouched tree to record pre-existing failures.
+1. Read README.md and CONTEXT.md. Up to 8 unchecked phases → read them too. More → one subagent reads them and returns, per phase, its **Needs first** and anything on step 3's list, nothing else.
+2. Fresh session: if this one wrote the plan or holds other work, open step 4's batch by recommending `/clear`, then `/phasify implement <slug>`.
+   Ground check: tree clean (`git status`) — dirty stops here, say what's in it; note the branch and start commit (`git rev-parse HEAD`); run the repo's tests once on the untouched tree to record pre-existing failures.
 3. Collect everything that would make an unattended run stop. The plan already had its "Ask before writing" pass, so look for what changed since and what only a run reveals:
    - CONTEXT.md `## Open questions`.
    - A step that names a choice without making it; a "Done when" no command or code read can check.
@@ -24,10 +27,10 @@ Per phase: build, verify, commit. Simplify, most review, and docs run once at th
 
 Re-read the README; take the first unchecked phase (hand-ticked boxes skip; interrupted runs resume).
 
-1. **Build** — builder subagent, briefed per the `implement` skill's steps 2–3 (caliber, brief contents, drift protocol, status line). The phase file is the approved scope, CONTEXT.md the conventions, both pasted verbatim. No user questions; a non-mechanical plan change is `BLOCKED`. Every file in `git diff --stat` belongs to the phase.
-2. **Verify** — fresh subagent, not the builder: per the `implement` skill's step 4, read the diff against the phase file, run every "Done when", re-run the builder's claimed checks. Reply `PASS` or itemized failures, nothing else. Spot-check the cheapest "Done when" yourself. Failure → fresh builder with the corrections, then verify again; max 2 rounds, still failing → stop.
-3. **Review** — only if a later phase lists this one under **Needs first**; otherwise it waits for the wrap-up. `code-review --fix` on the uncommitted diff: `low` if the build ran at haiku/sonnet caliber on ≤4 files, else `medium`. Note level and finding count. Re-run every "Done when"; failure → one repair round, fresh subagent, failing output pasted. Still failing → stop.
-4. **Record** — tick README, update `## Next up`. Follow-ups → CONTEXT.md `## Notes`, named to a phase. A deviation later phases must know → dated `## Decisions` line, affected phase files edited as if always planned.
+1. **Build** — builder subagent, briefed per the `implement` skill's steps 2–3 (caliber, brief contents, drift protocol, status line). The phase file is the approved scope, CONTEXT.md the conventions: give both paths, the builder reads them; paste neither. No user questions; a non-mechanical plan change is `BLOCKED`. Reply replaces the `implement` skill's report: status line, files changed, checks run, deviations; anything longer goes in CONTEXT.md `## Notes`. Every file in `git diff --stat` belongs to the phase.
+2. **Verify** — fresh opus subagent, not the builder: per the `implement` skill's step 4, read the diff against the phase file, run every "Done when", re-run the builder's claimed checks. Reply `PASS` or itemized failures, nothing else, any length. Spot-check the cheapest "Done when" yourself, reading only that section of the phase file. Failure → fresh builder with the corrections, then verify again; max 2 rounds, still failing → stop.
+3. **Review** — only if a later phase lists this one under **Needs first**; otherwise it waits for the wrap-up. Subagent: load `code-review --fix` on the uncommitted diff: `low` if the build ran at haiku/sonnet caliber on ≤4 files, else `medium`. Reply: level, finding count, files touched. Note level and finding count. Re-run every "Done when"; failure → one repair round, fresh subagent, failing output pasted. Still failing → stop.
+4. **Record** — tick README, update `## Next up`. Follow-ups → CONTEXT.md `## Notes`, named to a phase. A deviation later phases must know → dated `## Decisions` line, affected phase files edited as if always planned. Then prune CONTEXT.md to format.md's limits: delete `## Decisions` and `## Notes` lines no unbuilt phase needs.
 5. **Commit** — stage the phase's files and plan-folder edits by explicit path. One Conventional Commits message in `finalize`'s format, no trailer. No sync-docs here. Confirm `git log -1 --stat`.
 
 ## Wrap-up
@@ -35,7 +38,7 @@ Re-read the README; take the first unchecked phase (hand-ticked boxes skip; inte
 Runs once after the last phase, over everything since the start commit. Skip if the run stopped or built nothing.
 
 1. **Simplify** — subagent: load `simplify` on `git diff <start>..HEAD`; every built phase's "Done when" must still pass; report changes.
-2. **Review** — `code-review --fix` on `<start>..HEAD` plus the uncommitted simplify changes, `medium`. Note finding count.
+2. **Review** — subagent: load `code-review --fix` on `<start>..HEAD` plus the uncommitted simplify changes, `medium`. Reply: finding count, files touched. Note finding count.
 3. **Check** — re-run every built phase's "Done when" and the full test suite; compare with the preflight failures. Failure → one repair round, fresh subagent, failing output pasted. Still failing → stop.
 4. **Docs** — `sync-docs` asks nothing, takes the conservative reading, lists its choices.
 5. **Commit** — one commit for all wrap-up changes, same rules as a phase commit. Nothing changed → no commit.
