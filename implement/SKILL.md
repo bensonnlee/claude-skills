@@ -43,6 +43,7 @@ Verify, don't trust:
 - **Done when** — run each criterion's stated check from the scope; any unmet criterion is a failure
 - **Conventions** — matches patterns from scoping
 - **Claims** — re-run reported tests/checks, or spot-check the cheapest
+- **UI** — load the changed page untouched before trying the action path
 - **Drift** — surface to the user; never approve plan changes on their behalf
 
 On failure: send back with itemized corrections. If a subagent was interrupted, don't resume it — dispatch a fresh one with the brief plus corrections. Max 2 rework rounds; after that, fix trivial issues directly (note it) or report the impasse. Direct fixes stay small — never a rewrite.
