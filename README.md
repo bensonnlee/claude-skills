@@ -33,6 +33,7 @@ Quality:
 | `code-quality` | Simplicity and quality rules for planning, writing, fixing, and reviewing code. |
 | `perf` | Performance checklist: queries, caching, concurrency, network calls, rendering, hot loops. |
 | `ui-ux` | Design mindset before building a user-facing surface, or a review of it after. |
+| `session-audit` | Audits recent sessions for token waste, slow cycles, and skills that need updating. |
 
 Docs and communication:
 
