@@ -73,3 +73,5 @@ Never approve a plan change for the user, revert or stash, or tick a box whose "
 ```
 
 Then the README `## Next up` line.
+
+If the user then asks to push: push to `feat/<slug>`, or `fix/<slug>` when the plan is a bug fix, never the worktree's own branch name.
