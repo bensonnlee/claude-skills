@@ -24,6 +24,7 @@ Plan and build:
 | `implement` | Builds an approved scope with a subagent and reviews the result against it. |
 | `phasify` | Writes a plan folder (one file per phase) for a big feature, updates it, or builds it phase by phase. |
 | `retire-plan` | Moves what's still true from a finished plan folder into the real docs, then deletes it. |
+| `merge-plans` | Puts several finished branches onto main one at a time: picks the order, rebases, resolves conflicts, tests, then the next. |
 | `finalize` | Syncs docs, stages the finished work, and commits it with a Conventional Commits message. |
 
 Quality:
