@@ -23,6 +23,7 @@ Plan and build:
 | `scope` | Resolves ambiguities, then writes a scope report with no open questions. Writes no code. |
 | `implement` | Builds an approved scope with a subagent and reviews the result against it. |
 | `phasify` | Writes a plan folder (one file per phase) for a big feature, updates it, or builds it phase by phase. |
+| `parallel-plans` | Readies several unbuilt plan folders to be built at once: finds where they'd break each other and moves or edits phases so the merge is plain rebasing. |
 | `retire-plan` | Moves what's still true from a finished plan folder into the real docs, then deletes it. |
 | `merge-plans` | Puts several finished branches onto main one at a time: picks the order, rebases, resolves conflicts, tests, then the next. |
 | `finalize` | Syncs docs, stages the finished work, and commits it with a Conventional Commits message. |
