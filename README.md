@@ -36,6 +36,7 @@ Quality:
 | `perf` | Performance checklist: queries, caching, concurrency, network calls, rendering, hot loops. |
 | `ui-ux` | Design mindset before building a user-facing surface, or a review of it after. |
 | `session-audit` | Audits recent sessions for token waste, slow cycles, and skills that need updating. |
+| `cpu-budget` | Gives the worker count a parallel job may use now (pytest `-n`, `make -j`), and a hook that refuses `pytest -n auto`. |
 
 Docs and communication:
 
