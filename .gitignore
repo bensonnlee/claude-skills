@@ -1,2 +1,4 @@
 synced/
 .DS_Store
+.trash/
+sentry-cli/
