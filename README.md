@@ -12,6 +12,12 @@ git clone https://github.com/bensonnlee/claude-skills ~/.claude/skills
 
 Or copy single skill folders into `~/.claude/skills/` (personal) or `.claude/skills/` (one project).
 
+`global/CLAUDE.md` is my global instructions file. Claude Code reads it through a symlink:
+
+```sh
+ln -s skills/global/CLAUDE.md ~/.claude/CLAUDE.md
+```
+
 ## Skills
 
 Plan and build:
